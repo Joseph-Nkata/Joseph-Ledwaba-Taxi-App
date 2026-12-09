@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CV Maker - By Joseph Ledwaba</title>
+<style>
+*{box-sizing:border-box;font-family:Arial}
+body{background:#eef2f7;margin:0;padding:10px}
+header{background:#1565c0;color:#fff;padding:18px;text-align:center;border-radius:12px}
+.card{background:#fff;padding:16px;border-radius:12px;margin-top:12px}
+label{display:block;margin-top:12px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;margin-top:5px;border:1px solid #ccc;border-radius:8px;font-size:16px}
+button{width:100%;padding:15px;background:#1565c0;color:#fff;border:none;border-radius:10px;font-size:18px;font-weight:bold;margin-top:12px}
+button.green{background:#2e7d32}
+#cvPreview{background:#fff;padding:18px;border:2px solid #1565c0;border-radius:12px;margin-top:12px;display:none}
+#cvPreview h2{margin:0;color:#1565c0}
+#cvPreview p{margin:6px 0}
+</style>
+</head>
+<body>
+<header>
+<h1>📄 CV Maker</h1>
+<p>Make Your CV in 2 Minutes - Free!</p>
+<p>Built by Joseph Ledwaba | Tembisa</p>
+</header>
+
+<div class="card">
+<h2>1. Your Details</h2>
+<label>Full Name</label>
+<input id="name" placeholder="e.g. Joseph Ledwaba">
+<label>Phone / WhatsApp</label>
+<input id="phone" placeholder="e.g. 071 126 9885">
+<label>Email</label>
+<input id="email" placeholder="e.g. you@gmail.com">
+<label>Area</label>
+<input id="area" placeholder="e.g. Tembisa, Gauteng">
+<label>What Job Do You Want?</label>
+<select id="job">
+<option>General Worker</option>
+<option>Gardener / Groundsman</option>
+<option>Junior Developer</option>
+<option>Cashier / Retail</option>
+<option>Security Guard</option>
+<option>Cleaner</option>
+<option>Driver</option>
+<option>Other</option>
+</select>
+<label>Your Skills (separate with comma)</label>
+<textarea id="skills" rows="2" placeholder="e.g. Cutting grass, Cleaning, Hardworking, Punctual"></textarea>
+<label>Your Experience</label>
+<textarea id="exp" rows="3" placeholder="e.g. Gardener in Tembisa 2024-2026 - Cut grass, clean gardens"></textarea>
+<label>School / Education</label>
+<input id="school" placeholder="e.g. Grade 12, Tembisa High School 2023">
+
+<button onclick="makeCV()">✨ Make My CV</button>
+</div>
+
+<div id="cvPreview"></div>
+
+<div class="card" id="shareCard" style="display:none">
+<button class="green" onclick="sendWhatsApp()">📲 Send CV on WhatsApp</button>
+<button onclick="copyCV()">📋 Copy CV Text</button>
+<p style="text-align:center;color:#666;font-size:13px;margin-top:10px">Tip: Copy then paste in WhatsApp / Word to send to employers.</p>
+</div>
+
+<script>
+let cvText = "";
+function makeCV(){
+  const name = document.getElementById('name').value;
+  const phone = document.getElementById('phone').value;
+  const email = document.getElementById('email').value;
+  const area = document.getElementById('area').value;
+  const job = document.getElementById('job').value;
+  const skills = document.getElementById('skills').value;
+  const exp = document.getElementById('exp').value;
+  const school = document.getElementById('school').value;
+  if(!name || !phone){ alert('Please fill Name and Phone'); return; }
+
+  cvText = name.toUpperCase() + "\n" + area + "\nPhone: " + phone + " | Email: " + email + "\n\nPROFILE\nHardworking and reliable person seeking a " + job + " position. Punctual, honest and willing to learn.\n\nSKILLS\n" + skills + "\n\nEXPERIENCE\n" + exp + "\n\nEDUCATION\n" + school + "\n\nREFERENCES\nAvailable on request";
+
+  document.getElementById('cvPreview').style.display = 'block';
+  document.getElementById('cvPreview').innerHTML = "<h2>" + name + "</h2><p><b>" + area + "</b><br>Phone: " + phone + " | Email: " + email + "</p><hr><p><b>PROFILE</b><br>Hardworking and reliable person seeking a <b>" + job + "</b> position. Punctual, honest and willing to learn.</p><p><b>SKILLS</b><br>" + skills + "</p><p><b>EXPERIENCE</b><br>" + exp + "</p><p><b>EDUCATION</b><br>" + school + "</p><p><b>REFERENCES</b><br>Available on request</p><p style='font-size:12px;color:#888'>Made with CV Maker by Joseph Ledwaba</p>";
+  document.getElementById('shareCard').style.display = 'block';
+  window.scrollTo(0, document.body.scrollHeight);
+}
+function sendWhatsApp(){
+  const msg = encodeURIComponent("Hi, here is my CV:\n\n" + cvText);
+  window.open("https://wa.me/27711269885?text=" + msg, "_blank");
+}
+function copyCV(){
+  navigator.clipboard.writeText(cvText);
+  alert("CV Copied! Now paste it in WhatsApp or Word.");
+}
+</script>
+</body>
+</html>
